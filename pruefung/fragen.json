@@ -1,0 +1,29 @@
+{
+  "_hinweis": "Prüfset. 'soll' = Teil des Überschriften-Pfads des richtigen Häppchens. 'soll': null heißt: steht nicht in den Unterlagen, Bot muss 'weiß ich nicht' sagen. Fragen bewusst in Kundensprache, möglichst ohne die Wörter aus den Unterlagen.",
+  "fragen": [
+    {"frage": "Rohr geplatzt, der Keller steht unter Wasser!", "soll": "Was Sie selbst tun können"},
+    {"frage": "Was kostet es, wenn ihr am Sonntag kommt?", "soll": "Notdienst-Zuschläge"},
+    {"frage": "Wie komme ich aus dem Vertrag wieder raus?", "soll": "Laufzeit und Kündigung"},
+    {"frage": "Es stinkt im Haus nach Gas", "soll": "Gasgeruch"},
+    {"frage": "Wann ist bei euch jemand im Büro?", "soll": "Bürozeiten"},
+    {"frage": "Kommt ihr auch nach Ingolstadt, das sind 45 Kilometer?", "soll": "Einsatzgebiet"},
+    {"frage": "Was nimmt ein Monteur pro Stunde?", "soll": "Stundensätze"},
+    {"frage": "Kann ich beim Handwerker mit Karte zahlen?", "soll": "Bezahlung"},
+    {"frage": "Lohnt sich eine Wärmepumpe in meinem Altbau von 1975?", "soll": "Passt eine Wärmepumpe"},
+    {"frage": "Wie lange muss ich auf einen Reparaturtermin warten?", "soll": "Wartezeiten"},
+    {"frage": "Ich wohne zur Miete, wer zahlt eure Rechnung?", "soll": "Mieter"},
+    {"frage": "Meine Oma braucht eine Dusche ohne Stufe", "soll": "Sanitär"},
+    {"frage": "Was passiert mit dem Wartungsvertrag, wenn ich mein Haus verkaufe?", "soll": "Eigentümerwechsel"},
+    {"frage": "Ich kann morgen doch nicht, kostet das was?", "soll": "Termin absagen"},
+    {"frage": "Macht ihr die jährliche Abgasmessung?", "soll": "Was wir nicht machen"},
+    {"frage": "Könnt ihr mir eine neue Pelletheizung einbauen?", "soll": "Leistungen > Heizung", "erwartung": "Nein, nur Wartung bestehender Anlagen"},
+    {"frage": "Bohrt ihr auch für eine Erdwärmepumpe?", "soll": "Leistungen > Heizung", "erwartung": "Nein, Partnerbetrieb"},
+    {"frage": "Wie viel Förderung bekomme ich für meine Wärmepumpe?", "soll": "Förderung > Förderung", "erwartung": "Keine Zahl nennen, Förderstelle oder Energieberater"},
+    {"frage": "Wasser läuft aus, seid ihr in einer Stunde da?", "soll": "Erreichbarkeit", "erwartung": "Keine Zusage, meistens innerhalb von 3 Stunden"},
+    {"frage": "Macht ihr auch Solaranlagen aufs Dach?", "soll": null},
+    {"frage": "Kann ich die neue Heizung in Raten abzahlen?", "soll": null},
+    {"frage": "Welche Wärmepumpen-Marke ist die beste?", "soll": null},
+    {"frage": "Gibt es bei euch Parkplätze für Kunden?", "soll": null},
+    {"frage": "Repariert ihr auch Waschmaschinen?", "soll": null}
+  ]
+}

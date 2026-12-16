@@ -1,0 +1,73 @@
+/* Farben, Schriften und Abstände der Chat-Seiten */
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/barlow-condensed-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/barlow-condensed-latin-ext-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+:root {
+  /* Farben */
+  --color-paper: oklch(96.5% 0.01 80);
+  --color-paper-2: oklch(99.5% 0.004 80);
+  --color-paper-3: oklch(92% 0.014 75);
+  --color-ink: oklch(26% 0.04 200);
+  --color-ink-soft: oklch(44% 0.03 200);
+  --color-copper: oklch(62% 0.13 50);
+  --color-copper-deep: oklch(47% 0.12 45);
+  --color-copper-tint: oklch(87% 0.045 60);
+  --color-on-ink: oklch(98% 0.01 170);
+  --color-buero: oklch(93% 0.04 85);
+  --color-fehler: oklch(50% 0.17 25);
+  --color-focus: oklch(40% 0.14 255);
+  --color-schatten: oklch(25% 0.04 200 / 0.10);
+  --color-keller: oklch(24% 0.035 205);
+  --color-keller-2: oklch(31% 0.035 205);
+  --color-on-keller-soft: oklch(82% 0.02 190);
+  --color-copper-hell: oklch(80% 0.09 65);
+  --color-copper-matt: oklch(40% 0.035 60);
+  --color-copper-matt-hell: oklch(52% 0.04 60);
+
+  /* Schriften */
+  --font-display: "Barlow Condensed", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --text-xs: 0.875rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.4rem;
+  --text-display: clamp(2.6rem, 1.6rem + 4vw, 4.8rem);
+
+  /* Abstände (4-pt-Raster) */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 72px;
+
+  /* Formen */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --rohr-dicke: 18px;
+  --knoten: 68px;
+
+  /* Bewegung */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 140ms;
+  --dur-mid: 320ms;
+  --dur-slow: 700ms;
+}

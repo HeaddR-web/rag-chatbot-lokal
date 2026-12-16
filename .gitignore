@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+# Erzeugt aufbauen.sh neu
+daten/
+# Ausgaben des Pruefers
+protokolle/

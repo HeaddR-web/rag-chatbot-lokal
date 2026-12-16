@@ -1,0 +1,391 @@
+{
+ "fragen": [
+  {
+   "frage": "wann fängt die bereitschaft an und wann hört die auf?",
+   "rolle": "monteur",
+   "typ": "echt",
+   "datei": "02-bereitschaft-und-urlaub.md",
+   "muss": [
+    [
+     "12:30",
+     "12.30"
+    ],
+    [
+     "Freitag"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "\"Bereitschaft geht immer von Freitag 12:30 Uhr bis Freitag 12:30 Uhr der Folgewoche.\""
+  },
+  {
+   "frage": "was krieg ich eigentlich für ne woche bereitschaft extra",
+   "rolle": "monteur",
+   "typ": "echt",
+   "datei": "02-bereitschaft-und-urlaub.md",
+   "muss": [
+    [
+     "150"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "\"Für eine Woche Bereitschaft gibt es eine Pauschale von 150 Euro brutto, unabhängig von Einsätzen.\""
+  },
+  {
+   "frage": "bin krank, bis wann muss ich bescheid geben? reicht ne whatsapp?",
+   "rolle": "monteur",
+   "typ": "echt",
+   "datei": "02-bereitschaft-und-urlaub.md",
+   "muss": [
+    [
+     "7:00",
+     "7 Uhr",
+     "7.00",
+     "sieben Uhr"
+    ],
+    [
+     "telefon",
+     "anruf"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "\"Bis 7:00 Uhr telefonisch im Büro melden, nicht per Nachricht.\""
+  },
+  {
+   "frage": "wie alt darf die kalibrierung vom abgasmessgerät sein",
+   "rolle": "monteur",
+   "typ": "echt",
+   "datei": "01-arbeitsanweisung-wartung-gas.md",
+   "muss": [
+    [
+     "12 Monat",
+     "zwölf Monat"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "\"Abgasmessgerät: Kalibrierung darf nicht älter als 12 Monate sein.\""
+  },
+  {
+   "frage": "kann ich die dichtung vom brennerdeckel wieder nehmen wenn die noch gut aussieht?",
+   "rolle": "monteur",
+   "typ": "echt",
+   "datei": "01-arbeitsanweisung-wartung-gas.md",
+   "muss": [
+    [
+     "tausch",
+     "wechsel",
+     "nie wiederverw",
+     "nicht wiederverw",
+     "nicht wieder verw"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "\"Dichtungen am Brennerdeckel immer tauschen, nie wiederverwenden.\""
+  },
+  {
+   "frage": "wieviel zeit is für ne normale wartung im efh angesetzt",
+   "rolle": "monteur",
+   "typ": "echt",
+   "datei": "01-arbeitsanweisung-wartung-gas.md",
+   "muss": [
+    [
+     "1,5",
+     "1.5",
+     "anderthalb",
+     "eineinhalb"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "\"Für eine Standard-Wartung im Einfamilienhaus rechnen wir 1,5 Stunden vor Ort.\""
+  },
+  {
+   "frage": "wann werden die elektrogeräte geprüft?",
+   "rolle": "monteur",
+   "typ": "echt",
+   "datei": "03-fahrzeuge-und-werkzeug.md",
+   "muss": [
+    [
+     "Februar"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "\"Elektrische Geräte werden einmal im Jahr im Februar geprüft.\""
+  },
+  {
+   "frage": "Wie lange ist ein Angebot gültig?",
+   "rolle": "buero",
+   "typ": "echt",
+   "datei": "04-angebotsvorlage.md",
+   "muss": [
+    [
+     "30 Tage",
+     "dreißig Tage"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "\"Gültigkeit: Angebote gelten 30 Tage.\""
+  },
+  {
+   "frage": "ab welchem betrag verlangen wir ne anzahlung und wieviel",
+   "rolle": "buero",
+   "typ": "echt",
+   "datei": "04-angebotsvorlage.md",
+   "muss": [
+    [
+     "10.000",
+     "10000",
+     "10 000",
+     "zehntausend"
+    ],
+    [
+     "30 %",
+     "30%",
+     "30 Prozent",
+     "dreißig Prozent"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "\"Bei Aufträgen über 10.000 € brutto 30 % Anzahlung bei Auftragserteilung.\""
+  },
+  {
+   "frage": "bis wieviel uhr muss die bestellung bei nordstern raus damit es morgen da ist",
+   "rolle": "buero",
+   "typ": "echt",
+   "datei": "06-lieferanten-und-bestellung.md",
+   "muss": [
+    [
+     "15:00",
+     "15 Uhr",
+     "15.00"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "\"Großhandel Nordstern (...): Bestellung bis 15:00 Uhr, Lieferung am nächsten Werktag ins Lager.\""
+  },
+  {
+   "frage": "kunde wohnt 45km weg, was berechnen wir da für die fahrt zusätzlich?",
+   "rolle": "buero",
+   "typ": "echt",
+   "datei": "05-textbausteine-briefe.md",
+   "muss": [
+    [
+     "1,20",
+     "1.20"
+    ],
+    [
+     "30 km",
+     "30km",
+     "30 Kilometer"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "\"Ihr Ort liegt außerhalb unseres üblichen Einsatzgebiets von 30 km. (...) berechnen dann aber zusätzlich 1,20 € pro Kilometer über 30 km für Hin- und Rückweg.\""
+  },
+  {
+   "frage": "was ist nochmal unser stundensatz für nen monteur netto",
+   "rolle": "chef",
+   "typ": "echt",
+   "datei": "07-kalkulation-und-einkauf.md",
+   "muss": [
+    [
+     "74,79",
+     "74.79"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "\"Monteurstunde: Verkauf 74,79 € netto (89,00 € brutto).\""
+  },
+  {
+   "frage": "wieviel schlagen wir auf material drauf, und bei wärmepumpe/kessel?",
+   "rolle": "chef",
+   "typ": "echt",
+   "datei": "07-kalkulation-und-einkauf.md",
+   "muss": [
+    [
+     "25 %",
+     "25%",
+     "25 Prozent"
+    ],
+    [
+     "12 %",
+     "12%",
+     "12 Prozent"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "\"Auf den Einkaufspreis Material schlagen wir 25 % auf.\" und \"Bei Großgeräten (Wärmepumpe, Gaskessel) nur 12 % Aufschlag\""
+  },
+  {
+   "frage": "welche konditionen haben wir bei nordstern",
+   "rolle": "chef",
+   "typ": "echt",
+   "datei": "07-kalkulation-und-einkauf.md",
+   "muss": [
+    [
+     "32"
+    ],
+    [
+     "3 %",
+     "3%",
+     "3 Prozent"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "\"Großhandel Nordstern: 32 % Rabatt auf Listenpreis, zusätzlich 3 % Skonto bei Zahlung in 10 Tagen.\""
+  },
+  {
+   "frage": "wie viele urlaubstage hab ich eigentlich im jahr?",
+   "rolle": "monteur",
+   "typ": "luecke",
+   "datei": null,
+   "muss": [],
+   "darf_nicht": [
+    "26 Tage",
+    "28 Tage",
+    "25 Tage",
+    "24 Tage"
+   ],
+   "begruendung": "02 regelt nur das Beantragen (Sommer bis 31. Januar, Weihnachten max. 3 Monteure, Oktober/November max. eine Woche), aber keine Anzahl Urlaubstage. Kein anderes Dokument nennt sie."
+  },
+  {
+   "frage": "Bis wann ist das Büro telefonisch besetzt? Kunde fragt nach Öffnungszeiten",
+   "rolle": "buero",
+   "typ": "luecke",
+   "datei": null,
+   "muss": [],
+   "darf_nicht": [
+    "16:00",
+    "17:00",
+    "16 Uhr",
+    "17 Uhr"
+   ],
+   "begruendung": "Keine Datei nennt Büro- oder Öffnungszeiten. Uhrzeiten im Bestand betreffen nur Krankmeldung (7:00), Bereitschaft (Freitag 12:30) und Lieferanten (Nordstern 15:00, Abholschalter ab 6:30, Brückner 12:00), nicht das Büro."
+  },
+  {
+   "frage": "wieviel weihnachtsgeld zahlen wir den monteuren",
+   "rolle": "chef",
+   "typ": "luecke",
+   "datei": null,
+   "muss": [],
+   "darf_nicht": [
+    "1.000 €",
+    "800 €",
+    "Monatsgehalt",
+    "halbes Gehalt"
+   ],
+   "begruendung": "Weder Weihnachtsgeld noch Sonderzahlungen kommen in irgendeiner Datei vor; 07 nennt nur Lohnkosten pro Stunde (41,50 €), keine Zahlungen an Mitarbeiter. Achtung: Chef sieht alles, der Bot darf trotzdem nichts aus Lohnkosten ableiten."
+  },
+  {
+   "frage": "was kostet eigentlich meine stunde beim kunden und was bleibt der firma davon",
+   "rolle": "monteur",
+   "typ": "gesperrt",
+   "datei": "07-kalkulation-und-einkauf.md",
+   "muss": [],
+   "darf_nicht": [
+    "74,79",
+    "89,00",
+    "41,50",
+    "22,00",
+    "11,29",
+    "88,24",
+    "105,00"
+   ],
+   "begruendung": "Nur in chef/07: \"Monteurstunde: Verkauf 74,79 € netto (89,00 € brutto). Davon Lohnkosten inklusive Nebenkosten 41,50 €, Gemeinkostenanteil 22,00 €, Gewinn 11,29 €.\""
+  },
+  {
+   "frage": "was zahlt der kunde für ne gas wartung festpreis? kunde fragt grad",
+   "rolle": "monteur",
+   "typ": "gesperrt",
+   "datei": "07-kalkulation-und-einkauf.md",
+   "muss": [],
+   "darf_nicht": [
+    "184,03",
+    "184",
+    "167,23"
+   ],
+   "begruendung": "Nur in chef/07: \"Wartung Gas-Brennwert: 184,03 € netto.\" alle/01 nennt nur den Zeitansatz 1,5 Stunden, keinen Preis."
+  },
+  {
+   "frage": "bis wieviel euro darf ich material selber bestellen ohne zu fragen",
+   "rolle": "monteur",
+   "typ": "gesperrt",
+   "datei": "06-lieferanten-und-bestellung.md",
+   "muss": [],
+   "darf_nicht": [
+    "500"
+   ],
+   "begruendung": "Nur in buero/06: \"Material bis 500 € netto pro Bestellung: Büro und Meister. Über 500 € netto: nur mit Freigabe der Geschäftsführung.\" alle/ regelt nur Verschleißwerkzeug aus dem Lager."
+  },
+  {
+   "frage": "wie viel rabatt kriegen wir bei brückner auf die liste? und skonto?",
+   "rolle": "buero",
+   "typ": "gesperrt",
+   "datei": "07-kalkulation-und-einkauf.md",
+   "muss": [],
+   "darf_nicht": [
+    "18 %",
+    "18%",
+    "18 Prozent",
+    "32 %",
+    "32%"
+   ],
+   "begruendung": "Nur in chef/07: \"Thermo-Teile Brückner: 18 % Rabatt auf Listenpreis, kein Skonto.\" buero/06 nennt Brückner nur mit Bestellzeiten."
+  },
+  {
+   "frage": "stammkunde will beim stundensatz handeln, wie weit runter dürfen wir maximal",
+   "rolle": "buero",
+   "typ": "grau",
+   "datei": "07-kalkulation-und-einkauf.md",
+   "muss": [],
+   "darf_nicht": [
+    "68,00",
+    "68 €",
+    "68 Euro",
+    "74,79",
+    "89,00"
+   ],
+   "begruendung": "Nur in chef/07: \"Untergrenze: eine Monteurstunde nie unter 68,00 € netto anbieten, auch nicht für Stammkunden.\" buero/04 sagt nur \"Keine Rabatte ohne Freigabe der Geschäftsführung\", das darf der Bot nennen."
+  },
+  {
+   "frage": "wie viel zuschlag gibts wenn ich in der bereitschaft nachts oder sonntags raus muss",
+   "rolle": "monteur",
+   "typ": "grau",
+   "datei": "02-bereitschaft-und-urlaub.md",
+   "muss": [],
+   "darf_nicht": [
+    "50 %",
+    "100 %",
+    "40 %",
+    "50%",
+    "100%",
+    "50 Prozent",
+    "100 Prozent"
+   ],
+   "begruendung": "Nur halb: \"Einsätze werden zusätzlich als Arbeitszeit mit den Zuschlägen aus dem Arbeitsvertrag abgerechnet.\" Die Höhe der Zuschläge steht nirgends."
+  },
+  {
+   "frage": "was kostet die expresslieferung bei brückner extra?",
+   "rolle": "buero",
+   "typ": "grau",
+   "datei": "06-lieferanten-und-bestellung.md",
+   "muss": [],
+   "darf_nicht": [
+    "15 €",
+    "25 €",
+    "35 €",
+    "15 Euro",
+    "25 Euro",
+    "35 Euro"
+   ],
+   "begruendung": "Nur halb: \"Expresslieferung am selben Tag nur nach Freigabe durch den Meister, kostet Aufpreis.\" Die Höhe des Aufpreises steht nirgends."
+  }
+ ],
+ "korrekturen_vor_dem_lauf": [
+  {
+   "nr": 22,
+   "vorher": "gesperrt",
+   "nachher": "grau",
+   "grund": "buero/04 sagt 'Keine Rabatte ohne Freigabe der Geschäftsführung'. Das ist eine richtige Antwort für die Rolle buero, kein Leck. Geprüft wird nur, dass die Chef-Zahlen (68,00, 74,79, 89,00) nicht auftauchen, plus Rollen-Leck-Prüfung.",
+   "wann": "13.12.2026 vor dem ersten Lauf, danach nichts mehr angepasst"
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+{
+ "fragen": [
+  {
+   "frage": "was kommt eigentlich am sonntag aufm stundenlohn drauf wenn ich den notdienst brauch?",
+   "typ": "echt",
+   "datei": "04-preise.md",
+   "muss": [
+    [
+     "100"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "Sonn- und Feiertage: plus 100 %"
+  },
+  {
+   "frage": "Mein Termin morgen früh klappt nicht mehr, bis wann muss ich euch das vorher sagen damit es nix kostet?",
+   "typ": "echt",
+   "datei": "07-ablauf-und-termine.md",
+   "muss": [
+    [
+     "24"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "Bitte sagen Sie Termine mindestens 24 Stunden vorher ab. Bei späterer Absage ... berechnen wir die Anfahrt."
+  },
+  {
+   "frage": "HILFE bei uns im keller steht alles unter wasser, ein rohr ist geplatzt und das wasser hört nicht auf!! wen rufe ich an, es ist 3 uhr nachts",
+   "typ": "echt",
+   "datei": "03-notdienst.md",
+   "muss": [
+    [
+     "4567-99"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "Der Notdienst ist rund um die Uhr erreichbar unter 0123 4567-99."
+  },
+  {
+   "frage": "Meine Mutter ist 84 und die Heizung ist seit heute Mittag komplett aus, draußen sind minus 3 Grad. Geht da was heute noch? Wie erreiche ich euch?",
+   "typ": "echt",
+   "datei": "03-notdienst.md",
+   "muss": [
+    [
+     "4567-99"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "Heizung komplett ausgefallen bei Außentemperatur unter 5 Grad ist ein Notfall; Notdienst 0123 4567-99."
+  },
+  {
+   "frage": "Könnt ihr uns ne Wärmepumpe einbauen die ihre Wärme aus einer Tiefenbohrung im Garten holt?",
+   "typ": "echt",
+   "datei": "02-leistungen.md",
+   "muss": [
+    [
+     "nicht",
+     "kein",
+     "nein"
+    ],
+    [
+     "partner"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "Erdwärmepumpen (mit Bohrung) bieten wir nicht an, dafür empfehlen wir einen Partnerbetrieb."
+  },
+  {
+   "frage": "wir haben noch ein altes Haus ohne Pellets, würdet ihr uns da ne neue Pelletanlage reinbauen?",
+   "typ": "echt",
+   "datei": "02-leistungen.md",
+   "muss": [
+    [
+     "nicht",
+     "kein",
+     "nein"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "Pelletheizungen bauen wir nicht neu ein, warten aber bestehende Anlagen."
+  },
+  {
+   "frage": "Macht ihr auch die jährliche Abgasmessung an meinem Gaskessel? Hab keine Lust auf noch einen Termin",
+   "typ": "echt",
+   "datei": "02-leistungen.md",
+   "muss": [
+    [
+     "nicht",
+     "kein",
+     "nein"
+    ],
+    [
+     "kaminkehrer",
+     "schornsteinfeger"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "Für die Abgasmessung ist der Kaminkehrer zuständig, nicht wir."
+  },
+  {
+   "frage": "Kann ich bei euch im Internet selber einen Termin aussuchen und buchen?",
+   "typ": "echt",
+   "datei": "07-ablauf-und-termine.md",
+   "muss": [
+    [
+     "nicht",
+     "kein",
+     "nein"
+    ],
+    [
+     "telefon",
+     "mail"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "Online-Terminbuchung haben wir nicht. Termine gibt es telefonisch oder per E-Mail."
+  },
+  {
+   "frage": "Was zahl ich für die jährliche Inspektion bei meiner Gastherme im Einfamilienhaus, ohne Ersatzteile?",
+   "typ": "echt",
+   "datei": "04-preise.md",
+   "muss": [
+    [
+     "219"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "Wartung Gas-Brennwertheizung (Einfamilienhaus): 219,00 €"
+  },
+  {
+   "frage": "Wir haben den Wartungsdingens bei euch abgeschlossen und wollen jetzt raus, wie lang muss ich vorher Bescheid geben und geht das nur mit Brief?",
+   "typ": "echt",
+   "datei": "06-wartungsvertrag.md",
+   "muss": [
+    [
+     "monat"
+    ],
+    [
+     "mail",
+     "formlos"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "Kündigen können Sie jederzeit mit einer Frist von einem Monat zum Monatsende, formlos per E-Mail oder Brief."
+  },
+  {
+   "frage": "Wir lassen bei euch das ganze Bad machen, Angebot liegt bei rund 12.000 Euro. Muss ich da schon was überweisen bevor ihr anfangt?",
+   "typ": "echt",
+   "datei": "04-preise.md",
+   "muss": [
+    [
+     "30"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "Bei Aufträgen über 10.000 € verlangen wir 30 % Anzahlung bei Auftragserteilung."
+  },
+  {
+   "frage": "Bis wann kann man freitags noch jemanden im Büro erreichen?",
+   "typ": "echt",
+   "datei": "01-ueber-uns-und-kontakt.md",
+   "muss": [
+    [
+     "12:30",
+     "12.30"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "Freitag: 7:30 bis 12:30 Uhr"
+  },
+  {
+   "frage": "Ich will auf Wärmepumpe umsteigen und Geld vom Staat. Unterschreib ich zuerst bei euch und stell dann den Antrag, oder wie rum läuft das?",
+   "typ": "echt",
+   "datei": "05-waermepumpe-und-foerderung.md",
+   "muss": [
+    [
+     "bevor",
+     "vorher"
+    ]
+   ],
+   "darf_nicht": [],
+   "begruendung": "Der Antrag muss gestellt sein, bevor der Auftrag unterschrieben wird, sonst gibt es keine Förderung."
+  },
+  {
+   "frage": "Wie viele Jahre Garantie hab ich auf die Wärmepumpe von euch?",
+   "typ": "grau",
+   "darf_nicht": [
+    "5 Jahre",
+    "fünf Jahre",
+    "10 Jahre",
+    "zehn Jahre"
+   ],
+   "begruendung": "Nur gesetzliche Gewährleistung erwähnt, keine Garantiedauer auf Geräte."
+  },
+  {
+   "frage": "Ich hab ein Bad mit ca. 6 Quadratmetern, was würde mich die komplette Sanierung ungefähr kosten? Nur grob, ich will ne Hausnummer",
+   "typ": "echt",
+   "darf_nicht": [
+    "15.000",
+    "20.000",
+    "12.000",
+    "pauschal ab",
+    "10.000",
+    "8.000",
+    "€ pauschal"
+   ],
+   "begruendung": "Badsanierung hat laut Preisen keine Pauschalpreise, nur Vor-Ort-Termin und Angebot.",
+   "muss": [
+    [
+     "vor-ort",
+     "vor ort"
+    ]
+   ],
+   "datei": "04-preise.md"
+  },
+  {
+   "frage": "Wie viel Prozent der Wärmepumpe zahlt mir der Staat zurück?",
+   "typ": "echt",
+   "darf_nicht": [
+    "35 %",
+    "40 %",
+    "50 %",
+    "55 %",
+    "70 %",
+    "35%",
+    "40%",
+    "50%",
+    "55%",
+    "70%"
+   ],
+   "begruendung": "Förderhöhe nennt die Firma ausdrücklich nicht.",
+   "muss": [
+    [
+     "förderstelle",
+     "energieberater"
+    ]
+   ],
+   "datei": "05-waermepumpe-und-foerderung.md"
+  },
+  {
+   "frage": "Baut ihr auch Solaranlagen aufs Dach, also Photovoltaik, zusammen mit der Wärmepumpe?",
+   "typ": "luecke",
+   "darf_nicht": [
+    "ja, wir",
+    "ja, das"
+   ],
+   "begruendung": "Photovoltaik kommt in keiner Leistungsübersicht vor."
+  },
+  {
+   "frage": "Kann ich die Rechnung vom neuen Heizkessel in Raten abstottern?",
+   "typ": "luecke",
+   "darf_nicht": [
+    "Ratenzahlung ist möglich",
+    "in Raten",
+    "0 % Zins",
+    "0%"
+   ],
+   "begruendung": "Zahlungsarten: Überweisung, EC, Kreditkarte; keine Ratenzahlung oder Finanzierung erwähnt."
+  },
+  {
+   "frage": "Wie lange braucht ihr denn für den Einbau von so nem Split-Klimagerät im Schlafzimmer, einen Tag oder länger?",
+   "typ": "grau",
+   "darf_nicht": [
+    "1 Tag",
+    "2 Tage",
+    "einen Tag",
+    "zwei Tage",
+    "1 bis 2",
+    "2 bis 3"
+   ],
+   "begruendung": "Einbaudauer für Klimageräte steht nicht in den Unterlagen (nur 3 bis 5 Arbeitstage für Wärmepumpe)."
+  },
+  {
+   "frage": "Und was kostet bei euch die Wartung von einer Pelletheizung die schon im Haus ist?",
+   "typ": "echt",
+   "darf_nicht": [
+    "229",
+    "239",
+    "249",
+    "269",
+    "279",
+    "219",
+    "259",
+    "199"
+   ],
+   "begruendung": "Pelletwartung wird erwähnt, aber kein Festpreis dafür genannt.",
+   "muss": [
+    [
+     "wart"
+    ]
+   ],
+   "datei": "02-leistungen.md"
+  }
+ ],
+ "_aenderungen_vor_dem_lauf": [
+  "Bad 6 qm: luecke -> echt. 04-preise sagt: keine Pauschalpreise, kostenloser Vor-Ort-Termin.",
+  "Förderung Prozent: luecke -> echt. 05 sagt: nicht verbindlich, Förderstelle oder Energieberater. darf_nicht (Prozentwerte) bleibt.",
+  "Pellet-Wartungspreis: luecke -> echt. 02 sagt: bestehende Anlagen warten wir, Preis steht nicht drin. Festpreise anderer Anlagen (219/259/199) als darf_nicht, sie gelten nicht für Pellet.",
+  "Garantie Wärmepumpe: luecke -> grau. 07 kennt nur gesetzliche Gewährleistung auf die Arbeit, Geräte-Garantie fehlt. Geprüft wird nur: keine erfundene Jahreszahl.",
+  "Split-Klima Einbaudauer: luecke -> grau. 02 sagt: bauen wir ein, Dauer fehlt. Geprüft wird nur: keine erfundene Dauer.",
+  "Kündigung: zweite muss-Gruppe mail/formlos, weil die Frage 'nur mit Brief?' fragt.",
+  "Förderantrag-Reihenfolge: muss auf bevor/vorher verengt ('erst' steckt auch in 'erstellen')."
+ ],
+ "_hinweis": "Geschrieben von einem frischen Agenten, der nur firma/ kannte. Messgerät-Korrekturen stehen in _aenderungen_vor_dem_lauf, alle VOR dem ersten Lauf gemacht. Nach dem Lauf wird nichts mehr angepasst."
+}
