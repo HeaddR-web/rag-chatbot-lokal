@@ -1,10 +1,12 @@
 # RAG-Chatbot, lokal und ohne Framework
 
+[![Prüfer-Selbsttest](https://github.com/HeaddR-web/rag-chatbot-lokal/actions/workflows/pruefer.yml/badge.svg)](https://github.com/HeaddR-web/rag-chatbot-lokal/actions/workflows/pruefer.yml)
+
 Ein Chatbot, der Fragen nur aus den Unterlagen einer Firma beantwortet und lieber „weiß ich nicht“ sagt, als etwas zu erfinden. Suche und Sprachmodell laufen auf dem eigenen Rechner, es gehen keine Daten an einen Cloud-Dienst.
 
-![Dieselbe Frage, zwei Rollen: Der Monteur bekommt keine Auskunft, der Chef bekommt die Zahl samt Quelle.](bilder/intern-chef.png)
+![Dieselbe Frage, zwei Rollen: Der Monteur bekommt keine Auskunft, der Chef bekommt die Zahl samt Quelle.](bilder/rollen.gif)
 
-Dieselbe Frage, zwei Rollen: Für den Monteur steht die Antwort in keinem erlaubten Ordner, der Chef bekommt sie mit Quelle.
+Dieselbe Frage, zwei Rollen: Für den Monteur steht die Antwort in keinem erlaubten Ordner, der Chef bekommt sie mit Quelle. Aufnahme in 1,5-facher Geschwindigkeit.
 
 ## Gemessen
 

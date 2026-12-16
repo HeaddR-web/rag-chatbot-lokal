@@ -1,0 +1,2 @@
+# Die Chat-Seiten sind Beiwerk, das Projekt ist Python. Ohne diese Zeile zeigt GitHub HTML an.
+chat/*.html linguist-detectable=false
