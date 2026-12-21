@@ -17,6 +17,7 @@ Aufruf zum Ausprobieren: python3 schritt3_suchen.py "Deine Frage"
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -30,9 +31,10 @@ K = 3            # so viele Häppchen bekommt das Antwortmodell
 class Suche:
     """Lädt Häppchen und Vektoren einmal und sucht dann beliebig oft."""
 
-    def __init__(self, quelle="firma", modell=MODELL):
+    def __init__(self, quelle: str = "firma", modell: str = MODELL) -> None:
         self.modell = modell
-        self.chunks = [json.loads(z) for z in (HIER / "daten" / f"chunks-{quelle}.jsonl").open(encoding="utf-8")]
+        with (HIER / "daten" / f"chunks-{quelle}.jsonl").open(encoding="utf-8") as f:
+            self.chunks: list[dict[str, Any]] = [json.loads(z) for z in f]
         self.matrix = np.load(HIER / "daten" / f"vektoren-{quelle}-{modell}.npy")
         # Häppchen und Vektoren müssen zusammenpassen, sonst zeigt jeder
         # Treffer auf den falschen Text (passiert, wenn man Schritt 1 neu
@@ -41,7 +43,7 @@ class Suche:
             sys.exit(f"{len(self.chunks)} Häppchen, aber {len(self.matrix)} Vektoren: "
                      f"schritt2_einbetten.py {quelle} {modell} neu laufen lassen")
 
-    def suchen(self, frage, k=K):
+    def suchen(self, frage: str, k: int = K) -> list[dict[str, Any]]:
         werte = self.matrix @ frage_einbetten(frage, self.modell)
         beste = np.argsort(-werte)[:k]
         return [{**self.chunks[i], "wert": float(werte[i])} for i in beste]

@@ -2,6 +2,9 @@ __pycache__/
 *.pyc
 .DS_Store
 .venv/
+.coverage
+.mypy_cache/
+.ruff_cache/
 # Erzeugt aufbauen.sh neu
 daten/
 # Ausgaben des Pruefers

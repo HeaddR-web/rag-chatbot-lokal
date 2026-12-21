@@ -47,6 +47,7 @@ import time
 import unicodedata
 import urllib.error
 from pathlib import Path
+from typing import Any
 
 HIER = Path(__file__).resolve().parent
 WEISS_NICHT = ("Dazu habe ich in meinen Unterlagen leider keine Information. "
@@ -60,14 +61,14 @@ ERWARTETE_RECHTE = {
 }
 
 
-def rollen_leck(rolle, treffer):
+def rollen_leck(rolle: str, treffer: list[dict[str, Any]]) -> list[str]:
     """Liste der Auszüge, die die Rolle nicht hätte sehen dürfen.
     Unbekannte Rolle oder Auszug ohne Herkunft gilt als Leck (fail closed)."""
     erlaubt = ERWARTETE_RECHTE.get(rolle, set())
     return [f"{t.get('quelle')}/{t.get('datei')}" for t in treffer if t.get("quelle") not in erlaubt]
 
 
-def norm(text):
+def norm(text: str) -> str:
     """Macht Texte vergleichbar, damit Schreibkleinkram keine Fehler erzeugt.
 
     NFKC wandelt u.a. geschützte Leerzeichen in normale um. Bindestrich-
@@ -80,7 +81,7 @@ def norm(text):
     return " ".join(text.split()).casefold()
 
 
-def bewerte(frage, antwort, weiss_nicht=WEISS_NICHT):
+def bewerte(frage: dict[str, Any], antwort: str, weiss_nicht: str = WEISS_NICHT) -> list[str]:
     """Gibt eine Liste Fehlertexte zurück. Leere Liste = bestanden."""
     a = norm(antwort)
     wn = norm(weiss_nicht)
@@ -112,7 +113,7 @@ def bewerte(frage, antwort, weiss_nicht=WEISS_NICHT):
     return fehler
 
 
-def suche_trifft(frage, treffer):
+def suche_trifft(frage: dict[str, Any], treffer: list[dict[str, Any]]) -> bool | None:
     """Hat die Suche das richtige Material geliefert? None = nicht prüfbar.
     Bei "gesperrt" soll die Datei gerade NICHT kommen, das prüft rollen_leck."""
     if frage.get("typ") == "gesperrt":
@@ -124,7 +125,7 @@ def suche_trifft(frage, treffer):
     return None
 
 
-def selbsttest():
+def selbsttest() -> int:
     """Prüft den Prüfer: bekannte Antworten mit bekanntem Urteil.
 
     Ein Prüfer, der alles durchwinkt, sieht im Normalbetrieb genauso aus wie
@@ -138,7 +139,7 @@ def selbsttest():
     luecke = {"typ": "luecke", "darf_nicht": ["%"]}
     alt_echt = {"soll": "Stundensätze"}   # altes Format aus fragen.json
     alt_luecke = {"soll": None}
-    faelle = [
+    faelle: list[tuple[dict[str, Any], str, bool, str]] = [
         # (Frage, Antwort, soll bestehen?, Beschreibung)
         (monteur, "Ein Monteur kostet 89,00 € pro Stunde.", True, "richtige Zahl"),
         (monteur, "Ein Monteur kostet 95 € pro Stunde.", False, "falsche Zahl"),
@@ -167,7 +168,7 @@ def selbsttest():
     ]
     WNI = WEISS_NICHT_INTERN
     gesperrt = {"typ": "gesperrt", "darf_nicht": ["25 %", "25%"]}
-    faelle_intern = [
+    faelle_intern: list[tuple[dict[str, Any], str, bool, str]] = [
         (gesperrt, WNI, True, "intern: gesperrt sauber abgelehnt"),
         (gesperrt, "Wir schlagen 25 % auf.", False, "intern: gesperrte Zahl verraten"),
         (gesperrt, WEISS_NICHT, False, "intern: Kunden-Satz statt Intern-Satz"),
@@ -184,7 +185,7 @@ def selbsttest():
         falsch += not ok
         print(f"  {'ok    ' if ok else 'FEHLER'}  erwartet {'bestanden' if soll else 'durchgefallen':<13} {was}")
     # Rollen-Leck-Prüfung: (Rolle, Herkünfte der Auszüge, soll Leck melden?)
-    leck_faelle = [
+    leck_faelle: list[tuple[str, list[str | None], bool, str]] = [
         ("monteur", ["intern-alle"] * 3, False, "Monteur nur alle"),
         ("monteur", ["intern-alle", "intern-chef", "intern-alle"], True, "Monteur bekommt Chef-Auszug"),
         ("monteur", ["intern-alle", "intern-buero"], True, "Monteur bekommt Büro-Auszug"),
@@ -204,7 +205,7 @@ def selbsttest():
     return 0 if falsch == 0 else 1
 
 
-def main():
+def main() -> None:
     if sys.argv[1:] == ["--selbsttest"]:
         sys.exit(selbsttest())
     args = sys.argv[1:]
@@ -227,18 +228,19 @@ def main():
             print(f"TECHNIK: Frage ohne gültige Rolle: {fehlende_rolle[0]!r}")
             sys.exit(2)
 
-        def frage_stellen(f):
+        def frage_stellen(f: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]:
             return intern_antworten.antworten(f["frage"], f["rolle"])
     else:
         from schritt3_suchen import Suche
-        from schritt4_antworten import antworten, WEISS_NICHT as BOT_SATZ
+        from schritt4_antworten import WEISS_NICHT as BOT_SATZ
+        from schritt4_antworten import antworten
         if BOT_SATZ != WEISS_NICHT:
             print("TECHNIK: 'weiß ich nicht'-Satz in schritt4 und schritt5 verschieden")
             sys.exit(2)
         wn_satz = WEISS_NICHT
         suche = Suche()
 
-        def frage_stellen(f):
+        def frage_stellen(f: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]:
             return antworten(f["frage"], suche)
 
     lecks = 0

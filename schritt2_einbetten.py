@@ -26,6 +26,7 @@ import urllib.request
 from pathlib import Path
 
 import numpy as np
+from numpy.typing import NDArray
 
 HIER = Path(__file__).resolve().parent
 OLLAMA = "http://127.0.0.1:11434/api/embed"
@@ -41,7 +42,7 @@ MODELLE = {
 }
 
 
-def einbetten(texte, modell="bge"):
+def einbetten(texte: list[str], modell: str = "bge") -> list[list[float]]:
     """Schickt eine Liste Texte an Ollama, bekommt eine Liste Vektoren zurück."""
     anfrage = urllib.request.Request(
         OLLAMA,
@@ -50,7 +51,7 @@ def einbetten(texte, modell="bge"):
     )
     with urllib.request.urlopen(anfrage, timeout=120) as antwort:
         daten = json.load(antwort)
-    vektoren = daten["embeddings"]
+    vektoren: list[list[float]] = daten["embeddings"]
     # Plausibilitätsprüfung: genauso viele Vektoren wie Texte, sonst stimmt
     # die Zuordnung Vektor <-> Häppchen nicht mehr, und das merkt man sonst nie.
     if len(vektoren) != len(texte):
@@ -58,7 +59,7 @@ def einbetten(texte, modell="bge"):
     return vektoren
 
 
-def normieren(matrix):
+def normieren(matrix: NDArray[np.float32]) -> NDArray[np.float32]:
     """Bringt jeden Vektor auf Länge 1.
 
     Danach ist der Vergleich zweier Vektoren ein simples Skalarprodukt
@@ -69,13 +70,13 @@ def normieren(matrix):
     return matrix / laengen
 
 
-def frage_einbetten(frage, modell="bge"):
+def frage_einbetten(frage: str, modell: str = "bge") -> NDArray[np.float32]:
     """Für Schritt 3: eine Frage einbetten, mit der Fragen-Vorsilbe des Modells."""
     text = MODELLE[modell]["frage"] + frage
     return normieren(np.array(einbetten([text], modell), dtype=np.float32))[0]
 
 
-def main():
+def main() -> None:
     name = sys.argv[1] if len(sys.argv) > 1 else "firma"
     modell = sys.argv[2] if len(sys.argv) > 2 else "bge"
     if modell not in MODELLE:
@@ -84,9 +85,10 @@ def main():
     quelle = HIER / "daten" / f"chunks-{name}.jsonl"
     if not quelle.is_file():
         sys.exit(f"{quelle.name} fehlt, erst schritt1_chunks.py {name} laufen lassen")
-    chunks = [json.loads(z) for z in quelle.open(encoding="utf-8")]
+    with quelle.open(encoding="utf-8") as f:
+        chunks = [json.loads(z) for z in f]
 
-    vektoren = []
+    vektoren: list[list[float]] = []
     for start in range(0, len(chunks), STAPEL):
         stapel = chunks[start:start + STAPEL]
         vektoren += einbetten([vorsilbe + c["text"] for c in stapel], modell)

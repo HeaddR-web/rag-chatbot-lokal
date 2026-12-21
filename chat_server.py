@@ -42,12 +42,13 @@ import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from typing import Any
 
 HIER = Path(__file__).resolve().parent
 sys.path.insert(0, str(HIER))
+import intern_antworten  # noqa: E402
 from schritt3_suchen import Suche  # noqa: E402
 from schritt4_antworten import WEISS_NICHT, antwort_stueckweise  # noqa: E402
-import intern_antworten  # noqa: E402
 
 PORT = 8840
 if "--port" in sys.argv:
@@ -69,10 +70,11 @@ DATEIEN = {  # URL -> (Datei, Typ). Nur diese, sonst 404.
     "/fonts/barlow-condensed-latin-ext-700.woff2": (HIER / "chat" / "fonts" / "barlow-condensed-latin-ext-700.woff2", "font/woff2"),
 }
 OLLAMA_BIN = shutil.which("ollama")
-_ollama_kind = None
+_ollama_kind: subprocess.Popen[bytes] | None = None
+SUCHE: Suche  # lädt main(), damit ein Import noch keinen Index braucht
 
 
-def ollama_laeuft():
+def ollama_laeuft() -> bool:
     try:
         urllib.request.urlopen("http://127.0.0.1:11434/api/version", timeout=2).read()
         return True
@@ -80,7 +82,7 @@ def ollama_laeuft():
         return False
 
 
-def ollama_sicherstellen():
+def ollama_sicherstellen() -> None:
     """Startet Ollama nur, wenn es nicht schon läuft, und merkt sich das Kind."""
     global _ollama_kind
     if ollama_laeuft():
@@ -98,7 +100,7 @@ def ollama_sicherstellen():
     sys.exit("Ollama ließ sich nicht starten")
 
 
-def ollama_beenden():
+def ollama_beenden() -> None:
     if _ollama_kind and _ollama_kind.poll() is None:
         _ollama_kind.terminate()
 
@@ -106,16 +108,16 @@ def ollama_beenden():
 class Handler(BaseHTTPRequestHandler):
     server_version = "WendelinDemo"
 
-    def log_message(self, fmt, *args):  # kurz und ohne Fragetexte im Log
+    def log_message(self, fmt: str, *args: Any) -> None:  # kurz und ohne Fragetexte im Log
         sys.stderr.write(f"{self.command} {self.path} {args[1] if len(args) > 1 else ''}\n")
 
-    def _host_ok(self):
+    def _host_ok(self) -> bool:
         if self.headers.get("Host") not in ERLAUBTE_HOSTS:
             return False
         origin = self.headers.get("Origin")
         return origin is None or origin in ERLAUBTE_ORIGINS
 
-    def _antwort(self, status, typ, koerper):
+    def _antwort(self, status: int, typ: str, koerper: bytes) -> None:
         self.send_response(status)
         self.send_header("Content-Type", typ)
         self.send_header("Content-Length", str(len(koerper)))
@@ -123,11 +125,11 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(koerper)
 
-    def _fehler(self, status, meldung):
+    def _fehler(self, status: int, meldung: str) -> None:
         self._antwort(status, "application/json; charset=utf-8",
                       json.dumps({"typ": "fehler", "meldung": meldung}, ensure_ascii=False).encode())
 
-    def do_GET(self):
+    def do_GET(self) -> None:
         if not self._host_ok():
             return self._fehler(403, "Host nicht erlaubt")
         eintrag = DATEIEN.get(self.path.split("?", 1)[0])
@@ -141,7 +143,7 @@ class Handler(BaseHTTPRequestHandler):
             inhalt = inhalt.replace(b'<link rel="stylesheet" href="/tokens.css">', b"<style>" + css + b"</style>", 1)
         self._antwort(200, typ, inhalt)
 
-    def do_POST(self):
+    def do_POST(self) -> None:
         if not self._host_ok():
             return self._fehler(403, "Host nicht erlaubt")
         if self.path not in ("/api/frage", "/api/intern-frage"):
@@ -165,7 +167,7 @@ class Handler(BaseHTTPRequestHandler):
         frage = " ".join(frage.split())  # Zeilenumbrüche und Mehrfach-Leerzeichen raus
         if len(frage) > MAX_FRAGE:
             return self._fehler(400, f"Frage zu lang (höchstens {MAX_FRAGE} Zeichen)")
-        rolle = daten.get("rolle") if intern else None
+        rolle = daten.get("rolle", "")
         if intern and (not isinstance(rolle, str) or rolle not in intern_antworten.ROLLEN):
             return self._fehler(400, "Feld 'rolle' fehlt oder unbekannt")
 
@@ -176,7 +178,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
 
-        def zeile(obj):
+        def zeile(obj: dict[str, Any]) -> None:
             self.wfile.write((json.dumps(obj, ensure_ascii=False) + "\n").encode())
             self.wfile.flush()
 
@@ -197,14 +199,14 @@ class Handler(BaseHTTPRequestHandler):
             zeile({"typ": "fertig", "weiss_nicht": weiss_nicht in gesamt})
         except (BrokenPipeError, ConnectionResetError):
             pass  # Browser hat abgebrochen, nichts mehr zu tun
-        except Exception as e:  # Ollama weg, Modell fehlt o.ä.
+        except Exception as e:  # noqa: BLE001 (Ollama weg, Modell fehlt o.ä.: der Kopf ist schon raus, die Seite braucht ein Ende)
             try:
                 zeile({"typ": "fehler", "meldung": f"Technischer Fehler: {type(e).__name__}"})
             except OSError:
                 pass
 
 
-def main():
+def main() -> None:
     global SUCHE
     ollama_sicherstellen()
     atexit.register(ollama_beenden)

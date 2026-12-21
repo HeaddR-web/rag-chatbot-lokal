@@ -1,10 +1,26 @@
-name: Prüfer-Selbsttest
-on: [push]
+name: Prüfungen
+on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  selbsttest:
+  pruefungen:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 schritt5_pruefen.py --selbsttest
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Linter
+        run: ruff check .
+      - name: Typen
+        run: mypy *.py
+      - name: Selbsttest des Prüfers
+        run: coverage run schritt5_pruefen.py --selbsttest
+      - name: Rollenrechte und Server, mit Abdeckung
+        run: |
+          coverage run --append -m unittest discover -s tests
+          coverage report
+      - name: Sabotage (absichtlich kaputte Fassungen)
+        run: python tests/sabotage.py

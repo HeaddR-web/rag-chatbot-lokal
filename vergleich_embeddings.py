@@ -21,7 +21,8 @@ import numpy as np
 from schritt2_einbetten import MODELLE, frage_einbetten
 
 HIER = Path(__file__).resolve().parent
-CHUNKS = [json.loads(z) for z in (HIER / "daten" / "chunks-firma.jsonl").open(encoding="utf-8")]
+with (HIER / "daten" / "chunks-firma.jsonl").open(encoding="utf-8") as datei:
+    CHUNKS = [json.loads(z) for z in datei]
 FRAGEN = json.loads((HIER / "pruefung" / "fragen.json").read_text(encoding="utf-8"))["fragen"]
 
 # Selbstschutz: jede Soll-Angabe muss genau EIN Häppchen treffen.
@@ -35,9 +36,12 @@ for f in FRAGEN:
         sys.exit(f"Soll {f['soll']!r} trifft {len(passend)} Häppchen statt genau 1")
 
 
-def messen(modell):
+def messen(modell: str) -> tuple[list[int], list[float], list[float], list[str]]:
     matrix = np.load(HIER / "daten" / f"vektoren-firma-{modell}.npy")
-    plaetze, beste_echt, beste_luecke, zeilen = [], [], [], []
+    plaetze: list[int] = []
+    beste_echt: list[float] = []
+    beste_luecke: list[float] = []
+    zeilen: list[str] = []
     for f in FRAGEN:
         werte = matrix @ frage_einbetten(f["frage"], modell)
         reihenfolge = list(np.argsort(-werte))
@@ -55,7 +59,7 @@ def messen(modell):
     return plaetze, beste_echt, beste_luecke, zeilen
 
 
-def main():
+def main() -> None:
     modelle = sys.argv[1:] or ["nomic", "bge"]
     for modell in modelle:
         if modell not in MODELLE:

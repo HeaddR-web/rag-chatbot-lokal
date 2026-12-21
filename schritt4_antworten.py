@@ -18,6 +18,8 @@ Aufruf: python3 schritt4_antworten.py "Deine Frage"
 import json
 import sys
 import urllib.request
+from collections.abc import Iterator
+from typing import Any
 
 from schritt3_suchen import Suche
 
@@ -53,12 +55,12 @@ Regeln, ohne Ausnahme:
 8. Schreib am Ende in eckigen Klammern, welche Auszüge du benutzt hast, z.B. [Quelle: 1] oder [Quelle: 1, 3]."""
 
 
-def auszuege_text(treffer):
+def auszuege_text(treffer: list[dict[str, Any]]) -> str:
     """Formatiert die Häppchen nummeriert, damit das Modell sie zitieren kann."""
     return "\n\n".join(f"AUSZUG {nr}:\n{t['text']}" for nr, t in enumerate(treffer, 1))
 
 
-def anfrage_bauen(frage, treffer, stream):
+def anfrage_bauen(frage: str, treffer: list[dict[str, Any]], stream: bool) -> urllib.request.Request:
     """Baut die Anfrage an Ollama. Ein Ort für beide Wege (am Stück / gestreamt),
     damit Prüfset und Chat-Demo garantiert dieselben Regeln und Auszüge benutzen."""
     nachricht = f"AUSZÜGE:\n\n{auszuege_text(treffer)}\n\nFRAGE DES KUNDEN: {frage}"
@@ -78,7 +80,7 @@ def anfrage_bauen(frage, treffer, stream):
     )
 
 
-def antworten(frage, suche):
+def antworten(frage: str, suche: Suche) -> tuple[str, list[dict[str, Any]]]:
     """Antwort am Stück (für Prüfset und Kommandozeile)."""
     treffer = suche.suchen(frage)
     with urllib.request.urlopen(anfrage_bauen(frage, treffer, stream=False), timeout=300) as a:
@@ -86,7 +88,7 @@ def antworten(frage, suche):
     return daten["message"]["content"].strip(), treffer
 
 
-def antwort_stueckweise(frage, treffer):
+def antwort_stueckweise(frage: str, treffer: list[dict[str, Any]]) -> Iterator[str]:
     """Antwort Wort für Wort (für die Chat-Demo).
 
     Mit stream=True schickt Ollama eine JSON-Zeile pro Textstück. Wir reichen

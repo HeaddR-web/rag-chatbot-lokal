@@ -14,12 +14,14 @@ Regeln, nach denen hier geschnitten wird:
      (Obergrenze MAX_ZEICHEN), damit ein Häppchen ein Thema bleibt.
   4. Winzige Reste (unter MIN_ZEICHEN) fliegen raus, die tragen keinen Inhalt.
 
-Ausgabe: daten/chunks.jsonl, eine Zeile pro Häppchen als JSON.
+Ausgabe: daten/chunks-<quelle>.jsonl, eine Zeile pro Häppchen als JSON.
 """
 
 import json
 import sys
+from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 # --- Einstellungen (an denen drehst du später zum Lernen) -------------------
 HIER = Path(__file__).resolve().parent
@@ -33,11 +35,6 @@ QUELLEN = {
     "intern-buero": HIER / "intern" / "buero",
     "intern-chef": HIER / "intern" / "chef",
 }
-NAME = sys.argv[1] if len(sys.argv) > 1 else "firma"
-if NAME not in QUELLEN:
-    sys.exit(f"Unbekannte Quelle {NAME!r}, erlaubt: {', '.join(QUELLEN)}")
-QUELLE = QUELLEN[NAME]
-ZIEL = HIER / "daten" / f"chunks-{NAME}.jsonl"
 MAX_ZEICHEN = 1200   # längere Abschnitte werden geteilt
 MIN_ZEICHEN = 30     # kürzere Häppchen werden verworfen
 # Lektion: bei 80 flog "Der Vertrag selbst kostet nichts extra" (78 Zeichen)
@@ -48,23 +45,25 @@ MIN_ZEICHEN = 30     # kürzere Häppchen werden verworfen
 # als eigenes Häppchen bei jeder Suche mitschwimmen.
 RAUSCHEN = ("> BEISPIEL:",)
 
-# Nur nummerierte Dateien ("01-...md"). So landet nichts im Index, was nur
-# zufällig im selben Ordner liegt.
-DATEIEN = sorted(p for p in QUELLE.glob("[0-9][0-9]-*.md") if p.is_file() and not p.is_symlink())
+
+def dateien(name: str) -> list[Path]:
+    """Nur nummerierte Dateien ("01-...md"). So landet nichts im Index, was
+    nur zufällig im selben Ordner liegt."""
+    return sorted(p for p in QUELLEN[name].glob("[0-9][0-9]-*.md") if p.is_file() and not p.is_symlink())
 
 
-def abschnitte(text):
+def abschnitte(text: str) -> Iterator[tuple[str, str]]:
     """Zerlegt eine Markdown-Datei in (Überschriften-Pfad, Abschnittstext).
 
     Wir gehen Zeile für Zeile durch und merken uns, unter welcher
     Überschrift wir gerade stehen. Sobald eine neue Überschrift kommt,
     ist der vorige Abschnitt fertig.
     """
-    pfad = {}          # Ebene -> Überschrift, z.B. {1: "SEO", 2: "Technisches SEO"}
-    zeilen = []        # Zeilen des aktuellen Abschnitts
+    pfad: dict[int, str] = {}  # Ebene -> Überschrift, z.B. {1: "SEO", 2: "Technisches SEO"}
+    zeilen: list[str] = []  # Zeilen des aktuellen Abschnitts
     im_codeblock = False  # In ```-Blöcken ist "# Kommentar" KEINE Überschrift
 
-    def aktueller_pfad():
+    def aktueller_pfad() -> str:
         return " > ".join(pfad[e] for e in sorted(pfad))
 
     for zeile in text.splitlines():
@@ -95,7 +94,7 @@ def abschnitte(text):
         yield aktueller_pfad(), "\n".join(zeilen).strip()
 
 
-def teilen(text, max_zeichen):
+def teilen(text: str, max_zeichen: int) -> list[str]:
     """Teilt einen zu langen Abschnitt an Leerzeilen (Absatzgrenzen).
 
     Absätze werden gesammelt, bis das nächste die Grenze sprengen würde.
@@ -125,10 +124,10 @@ def teilen(text, max_zeichen):
     return teile
 
 
-def main():
-    ZIEL.parent.mkdir(exist_ok=True)
-    chunks = []
-    for datei in DATEIEN:
+def haeppchen(name: str) -> list[dict[str, Any]]:
+    """Alle Häppchen einer Quelle, jedes mit seiner Herkunft."""
+    chunks: list[dict[str, Any]] = []
+    for datei in dateien(name):
         text = datei.read_text(encoding="utf-8")
         text = "\n".join(z for z in text.splitlines() if not z.startswith(RAUSCHEN))
         for pfad, abschnitt in abschnitte(text):
@@ -137,26 +136,35 @@ def main():
                     continue
                 chunks.append({
                     "id": len(chunks),
-                    "quelle": NAME,
+                    "quelle": name,
                     "datei": datei.name,
                     "pfad": pfad,
                     "teil": nr,
                     # Das hier wird später eingebettet: Pfad + Inhalt.
                     "text": f"{pfad}\n\n{stueck}",
                 })
+    return chunks
 
-    with ZIEL.open("w", encoding="utf-8") as f:
+
+def main() -> None:
+    name = sys.argv[1] if len(sys.argv) > 1 else "firma"
+    if name not in QUELLEN:
+        sys.exit(f"Unbekannte Quelle {name!r}, erlaubt: {', '.join(QUELLEN)}")
+    chunks = haeppchen(name)
+    ziel = HIER / "daten" / f"chunks-{name}.jsonl"
+    ziel.parent.mkdir(exist_ok=True)
+    with ziel.open("w", encoding="utf-8") as f:
         for c in chunks:
             f.write(json.dumps(c, ensure_ascii=False) + "\n")
 
     # Kleine Statistik, damit man sieht, ob das Schneiden vernünftig war.
     laengen = sorted(len(c["text"]) for c in chunks)
-    print(f"{len(DATEIEN)} Dateien -> {len(chunks)} Häppchen")
+    print(f"{len(dateien(name))} Dateien -> {len(chunks)} Häppchen")
     print(f"Länge: kürzestes {laengen[0]}, Median {laengen[len(laengen)//2]}, "
           f"längstes {laengen[-1]} Zeichen")
     print(f"Über {MAX_ZEICHEN + 200} Zeichen (Riesenabsätze): "
-          f"{sum(l > MAX_ZEICHEN + 200 for l in laengen)}")
-    print(f"Gespeichert: {ZIEL}")
+          f"{sum(n > MAX_ZEICHEN + 200 for n in laengen)}")
+    print(f"Gespeichert: {ziel}")
 
 
 if __name__ == "__main__":

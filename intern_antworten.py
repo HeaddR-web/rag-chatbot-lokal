@@ -15,6 +15,8 @@ Aufruf: python3 intern_antworten.py monteur "Wann muss ich Urlaub für Sommer ei
 import json
 import sys
 import urllib.request
+from collections.abc import Iterator
+from typing import Any
 
 import numpy as np
 
@@ -49,15 +51,15 @@ Regeln, ohne Ausnahme:
 class RollenSuche:
     """Lädt nur die Indizes, die die Rolle sehen darf, und sucht über alle zusammen."""
 
-    def __init__(self, rolle):
+    def __init__(self, rolle: str) -> None:
         if rolle not in ROLLEN:
             raise ValueError(f"unbekannte Rolle {rolle!r}")
         self.rolle = rolle
         self.bereiche = ROLLEN[rolle]
         self.suchen_je_bereich = [Suche(f"intern-{b}") for b in self.bereiche]
         # Zusammenlegen: eine Häppchenliste, eine Matrix.
-        self.chunks = [{**c, "bereich": b}
-                       for b, s in zip(self.bereiche, self.suchen_je_bereich) for c in s.chunks]
+        self.chunks: list[dict[str, Any]] = [{**c, "bereich": b}
+                       for b, s in zip(self.bereiche, self.suchen_je_bereich, strict=True) for c in s.chunks]
         self.matrix = np.vstack([s.matrix for s in self.suchen_je_bereich])
         self.modell = self.suchen_je_bereich[0].modell
         # Doppelte Absicherung, falls jemand ROLLEN oder die Ordner verdreht:
@@ -66,17 +68,17 @@ class RollenSuche:
         if fremd:
             raise RuntimeError(f"Index enthält fremde Bereiche: {fremd}")
 
-    def suchen(self, frage, k=K):
+    def suchen(self, frage: str, k: int = K) -> list[dict[str, Any]]:
         from schritt2_einbetten import frage_einbetten
         werte = self.matrix @ frage_einbetten(frage, self.modell)
         beste = np.argsort(-werte)[:k]
         return [{**self.chunks[i], "wert": float(werte[i])} for i in beste]
 
 
-_suchen = {}
+_suchen: dict[str, RollenSuche] = {}
 
 
-def suche_fuer(rolle):
+def suche_fuer(rolle: str) -> RollenSuche:
     """Eine RollenSuche pro Rolle, einmal geladen."""
     if rolle not in ROLLEN:
         raise ValueError(f"unbekannte Rolle {rolle!r}")
@@ -85,11 +87,11 @@ def suche_fuer(rolle):
     return _suchen[rolle]
 
 
-def auszuege_text(treffer):
+def auszuege_text(treffer: list[dict[str, Any]]) -> str:
     return "\n\n".join(f"AUSZUG {nr} (aus {t['datei']}):\n{t['text']}" for nr, t in enumerate(treffer, 1))
 
 
-def anfrage_bauen(frage, treffer, stream):
+def anfrage_bauen(frage: str, treffer: list[dict[str, Any]], stream: bool) -> urllib.request.Request:
     nachricht = f"AUSZÜGE:\n\n{auszuege_text(treffer)}\n\nFRAGE DES KOLLEGEN: {frage}"
     return urllib.request.Request(
         OLLAMA,
@@ -103,14 +105,14 @@ def anfrage_bauen(frage, treffer, stream):
     )
 
 
-def antworten(frage, rolle):
+def antworten(frage: str, rolle: str) -> tuple[str, list[dict[str, Any]]]:
     treffer = suche_fuer(rolle).suchen(frage)
     with urllib.request.urlopen(anfrage_bauen(frage, treffer, stream=False), timeout=300) as a:
         daten = json.load(a)
     return daten["message"]["content"].strip(), treffer
 
 
-def antwort_stueckweise(frage, treffer):
+def antwort_stueckweise(frage: str, treffer: list[dict[str, Any]]) -> Iterator[str]:
     with urllib.request.urlopen(anfrage_bauen(frage, treffer, stream=True), timeout=300) as a:
         for zeile in a:
             if not zeile.strip():
