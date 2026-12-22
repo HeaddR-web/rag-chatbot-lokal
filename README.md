@@ -2,9 +2,9 @@
 
 [![Prüfungen](https://github.com/HeaddR-web/rag-chatbot-lokal/actions/workflows/pruefer.yml/badge.svg)](https://github.com/HeaddR-web/rag-chatbot-lokal/actions/workflows/pruefer.yml)
 
-> **In short:** A RAG chatbot that answers only from a company's own documents and says "I don't know" instead of making things up. It runs entirely on your own machine with Ollama and NumPy, no framework and no cloud. Access rights apply before the search: each role loads only the folders it may see. The tests break this rule on purpose and check that CI notices.
+> **In short:** A RAG chatbot that is instructed to answer only from a company's own documents and to say "I don't know" otherwise. How well that works is measured below. It runs entirely on your own machine with Ollama and NumPy, no framework and no cloud. Access rights apply before the search: each role loads only the folders it may see. The tests break this rule on purpose and check that CI notices.
 
-Ein Chatbot, der Fragen nur aus den Unterlagen einer Firma beantwortet und lieber „weiß ich nicht“ sagt, als etwas zu erfinden. Suche und Sprachmodell laufen auf dem eigenen Rechner, es gehen keine Daten an einen Cloud-Dienst.
+Ein Chatbot, der Fragen nur aus den Unterlagen einer Firma beantworten und lieber „weiß ich nicht“ sagen soll, als etwas zu erfinden. Wie gut das klappt, steht unter „Gemessen“. Suche und Sprachmodell laufen auf dem eigenen Rechner, es gehen keine Daten an einen Cloud-Dienst.
 
 ![Dieselbe Frage, zwei Rollen: Der Monteur bekommt keine Auskunft, der Chef bekommt die Zahl samt Quelle.](bilder/rollen.gif)
 
@@ -21,6 +21,8 @@ Lauf vom 22.12.2026 auf genau diesem Stand, Antworten mit `gemma4:12b`:
 | Grauzone ohne Erfindung | 2 von 2 | 3 von 3 |
 | Gesperrte Inhalte verweigert | | 4 von 4 |
 | Auszüge aus verbotenen Ordnern | | 0 |
+
+Grauzone heißt: Die Unterlagen decken das Thema nur halb ab. Der Prüfer sucht dort nur nach vorher festgelegten falschen Aussagen, eine andere Erfindung würde er übersehen.
 
 Welches Embedding-Modell die richtige Stelle unter die ersten drei bringt (19 Fragen): `bge-m3` 19 von 19, `nomic-embed-text` 14 von 19. Für deutsche Texte war das der größte Hebel.
 
@@ -61,8 +63,8 @@ Bei jedem Push laufen auf GitHub, ohne Ollama und ohne Modelle:
 |---|---|
 | 24 Tests | Jede Rolle sieht genau ihre Ordner, auch wenn die Frage wörtlich der gesperrte Abschnitt ist. Der Server weist fremde Hosts, fremde Webseiten, zu große Anfragen und unbekannte Rollen ab. |
 | Sabotage-Lauf | 21 absichtlich kaputte Fassungen, zum Beispiel „Monteur sieht den Chef-Ordner“. Die Tests bemerken 21 von 21. Ein Absturz zählt nicht als bemerkt. |
-| Selbsttest des Prüfers | 35 Antworten, deren Urteil feststeht, darunter absichtlich falsche. |
-| Linter und Typprüfung | `ruff` und `mypy`, alle Funktionen haben Typangaben. |
+| Selbsttest des Prüfers | 35 Fälle mit feststehendem Ergebnis: 27 Antworten, darunter absichtlich falsche, und 8 zu den Rechten der Rollen. |
+| Linter und Typprüfung | `ruff` und `mypy`, im Programmcode haben alle Funktionen Typangaben. |
 
 Tests und Selbsttest zusammen decken 57 % des Codes ab (mit Verzweigungen gemessen). Es fehlen vor allem die Kommandozeilen-Wege und der Modellvergleich.
 
@@ -70,7 +72,7 @@ Ob die Antworten stimmen, zeigt nur der Lauf mit dem echten Modell. Der läuft v
 
 ## Starten
 
-Nötig sind Python 3 und [Ollama](https://ollama.com), für die beiden Modelle etwa 9 GB Speicherplatz.
+Nötig sind Python 3.12 oder neuer und [Ollama](https://ollama.com), für die beiden Modelle etwa 9 GB Speicherplatz.
 
 ```bash
 ollama pull bge-m3
@@ -85,7 +87,7 @@ Danach `http://localhost:8840` für den Kundenbot und `http://localhost:8840/int
 Prüfen ohne Modell:
 
 ```bash
-pip install -r requirements-dev.txt
+pip install -r requirements.txt -r requirements-dev.txt
 python3 -m unittest discover -s tests
 python3 tests/sabotage.py
 python3 schritt5_pruefen.py --selbsttest
